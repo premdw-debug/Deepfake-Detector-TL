@@ -61,3 +61,97 @@ AI-generated faces and deepfake videos are everywhere today. In this project, yo
 - [ ]  End-to-end face-extraction + Real/Fake classification pipeline (image + short video)
 - [ ]  Deployed Streamlit / HuggingFace Spaces web app
 - [ ]  GitHub repo with accuracy notes + 2-minute demo video
+
+---
+
+## Contributor Proposal: Prem Dattatray Wanjol (@premdw-debug)
+
+**Tinkering Lab, IIT Roorkee** | 4-week project | Contributor: Prem Dattatray Wanjol (GitHub: `premdw-debug`)
+
+> This is the initial README with the proposed methodology. It is not the final version and will be updated as the work progresses.
+
+### 1. Overview
+
+DEEPGUARD AI is a web application that accepts an image or a short video, finds the human faces in it, and asks a pretrained deepfake classifier whether each face looks real or AI-manipulated. It reports a **model assessment**, not proof. The result for a video combines the results of many sampled frames.
+
+### 2. Problem statement
+
+AI-generated and manipulated faces are increasingly hard to spot by eye. The goal is to build a working, honest detector pipeline: face detection, pretrained classification, clear score reporting, and a measured evaluation of how well it actually performs.
+
+### 3. Objectives
+
+1. Image upload and analysis.
+2. Video upload with frame sampling and frame-level analysis.
+3. Automatic face detection and cropping.
+4. Classification with pretrained models (no fake or hard-coded predictions).
+5. Video-level score aggregation with a documented method.
+6. Measured evaluation on a public benchmark subset (accuracy, precision, recall, F1, confusion matrix, ROC-AUC where suitable).
+7. A Streamlit interface and a deployment-ready repository.
+
+### 4. Proposed methodology
+
+```
+Upload -> Input validation -> Image / video processing -> Face detection
+      -> Face crop + preprocessing -> Pretrained classifier -> Score + verdict band
+      -> (video) Frame score aggregation -> Visualisation + downloadable report
+```
+
+| Stage | Approach |
+|---|---|
+| Validation | File type, size and video-duration limits; corrupted files are rejected with a clear message. |
+| Face detection | MediaPipe BlazeFace, with an OpenCV Haar cascade as fallback. Padding is configurable and boxes are clipped to the image. Detection only finds *where* a face is; it says nothing about whether it is fake. |
+| Classification | Two pretrained Vision Transformer (ViT-base, 224x224) classifiers from Hugging Face, so their outputs can be compared. |
+| Label mapping | Real/fake output indices are resolved by **label name** from each model's config, never assumed. |
+| Scores | Raw softmax scores. They are **not calibrated probabilities**. The wording bands (Real-looking / Inconclusive / AI-manipulated) are provisional until tuned on labelled data. |
+| Video | Sample frames with OpenCV at a configurable interval and cap, detect and classify faces per frame, keep per-face and per-frame records, then aggregate (mean, median, share of frames above a threshold) and document the limits of the chosen method. |
+| Evaluation | A small, legally accessible public benchmark subset (FaceForensics++, Celeb-DF or a suitable public dataset; licences will be checked first). Splits will avoid leakage across duplicate frames and related videos. |
+
+### 5. Models
+
+| Role | Model | Architecture | Licence |
+|---|---|---|---|
+| Primary | `prithivMLmods/Deep-Fake-Detector-v2-Model` | ViT-base, 224x224 | Apache-2.0 |
+| Secondary | `dima806/deepfake_vs_real_image_detection` | ViT-base, 224x224 | Apache-2.0 |
+
+Both are pinned to the exact Hugging Face revisions whose configuration files were inspected. Accuracy figures on their model cards come from the authors' own datasets and are not claimed here.
+
+### 6. Current status
+
+Done:
+- Project structure, configuration and input validation.
+- Face detection and cropping.
+- Classifier wrapper with device selection (CUDA, then Apple MPS, then CPU) and name-based label mapping.
+- Both models load and run real inference on Apple Silicon (MPS).
+- Streamlit image-analysis page with downloadable reports.
+- Automated tests for the above.
+
+Observation so far: on five genuine sample photos the two models gave very different answers. This is only a sanity check. It is not an accuracy measurement.
+
+Not done yet (planned):
+- Video analysis and score aggregation.
+- Benchmark evaluation and real metrics.
+- Threshold tuning and calibration check.
+- Deployment and demo material.
+
+### 7. Four-week plan
+
+| Week | Focus |
+|---|---|
+| 1 | Python, OpenCV and PyTorch basics; face detection and cropping. |
+| 2 | Pretrained model inference and the image MVP with a Streamlit interface. |
+| 3 | Video frame sampling, aggregation, benchmark evaluation. |
+| 4 | Polish, testing, documentation, deployment and demo. |
+
+### 8. Technology stack
+
+Python 3.12, PyTorch, Hugging Face Transformers, OpenCV, MediaPipe, NumPy, Pillow, Streamlit, Plotly, Matplotlib, Pandas, scikit-learn, pytest.
+
+### 9. Limitations and responsible use
+
+This application provides an AI-based assessment of media authenticity. Its predictions may be incorrect and should not be treated as definitive proof that media is real or manipulated.
+
+Detectors like these can fail on generation methods they have not seen, compressed or low-resolution media, lighting changes, unusual face angles, and data unlike their training set. Uploaded media is processed in memory and is not stored. Only analyse media you own or have permission to analyse.
+
+### 10. Acknowledgements
+
+Model authors on Hugging Face, and the MediaPipe, OpenCV, PyTorch, Transformers and Streamlit projects. This is a student project under the Tinkering Lab, IIT Roorkee programme and is not an official product of the lab or the institute.
