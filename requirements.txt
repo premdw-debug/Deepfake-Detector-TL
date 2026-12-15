@@ -1,0 +1,28 @@
+# Compatible-range requirements. Exact versions that were actually tested are in constraints-tested.txt
+# Core ML. On Apple Silicon the standard PyPI wheel already includes MPS support.
+torch>=2.5,<3
+transformers>=4.45,<6
+safetensors>=0.4
+huggingface_hub>=0.25
+# NOTE: torchvision is intentionally NOT listed. With torchvision installed, newer Transformers
+# switch to a torchvision-based image processor whose resize may differ numerically from the
+# PIL one the models were trained with. Without it we get the PIL processor (deterministic).
+
+# Computer vision (mediapipe depends on opencv-contrib-python, so do NOT also install opencv-python*)
+opencv-contrib-python>=4.9
+mediapipe>=0.10.30,<1  # 1.x exists on PyPI but is untested here
+numpy>=1.26
+Pillow>=10.0
+
+# App + visualisation (Phase 4+)
+streamlit>=1.68  # tested version; st.image/st.plotly_chart use width="stretch"
+plotly>=5.20
+matplotlib>=3.8
+pandas>=2.1
+
+# Evaluation
+scikit-learn>=1.4
+
+# Dev
+pytest>=8.0
+python-dotenv>=1.0

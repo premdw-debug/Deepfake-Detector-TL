@@ -1,0 +1,18 @@
+# Versions that were ACTUALLY imported and tested (pytest) in the development sandbox:
+#   Linux x86_64, CPU only, Python 3.12.3.
+# NOT yet verified on macOS arm64 (Apple Silicon): you must run `pytest -q` yourself (see README).
+# Use as:  pip install -r requirements.txt -c constraints-tested.txt
+torch==2.15.0
+transformers==5.27.0
+safetensors==0.8.0
+huggingface_hub==2.6.0
+opencv-contrib-python==5.0.0.93
+mediapipe==0.10.33
+numpy==2.5.4
+Pillow==13.0.0   # tested locally as 13.0.0.post1 (a rebuild of this release; 13.0.0 is the version on PyPI)
+pandas==3.0.6
+matplotlib==3.11.2
+scikit-learn==1.9.1
+pytest==9.2.0
+python-dotenv==1.2.4
+# streamlit 1.68.0 / plotly 7.2.0: installed on the Mac (verification report) and page-render tests (AppTest) pass on 1.68.0.
