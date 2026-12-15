@@ -117,21 +117,23 @@ Both are pinned to the exact Hugging Face revisions whose configuration files we
 
 ### 6. Current status
 
+The pipeline described above is implemented and tested in this branch. Full setup, usage, evaluation results and limitations are in [PROJECT_README.md](PROJECT_README.md); the evaluation procedure is in [docs/evaluation.md](docs/evaluation.md).
+
 Done:
-- Project structure, configuration and input validation.
-- Face detection and cropping.
-- Classifier wrapper with device selection (CUDA, then Apple MPS, then CPU) and name-based label mapping.
-- Both models load and run real inference on Apple Silicon (MPS).
-- Streamlit image-analysis page with downloadable reports.
-- Automated tests for the above.
+- Face detection and cropping (MediaPipe BlazeFace with an OpenCV Haar fallback).
+- Two pretrained ViT classifiers with name-based label mapping; real inference verified on Apple Silicon (MPS).
+- Streamlit app: image analysis, video analysis (frame sampling, median aggregation, timeline), model-performance page and downloadable reports.
+- Benchmark evaluation of both models on two public datasets, with a data-leakage guard.
+- Automated tests (pytest).
 
-Observation so far: on five genuine sample photos the two models gave very different answers. This is only a sanity check. It is not an accuracy measurement.
+Measured results (fixed threshold 0.5, positive class = fake; details and caveats in PROJECT_README.md):
+- hardfakevsrealfaces (StyleGAN2 vs Unsplash faces): primary 72.9% accuracy, ROC-AUC 0.838; secondary 30.2%, ROC-AUC 0.227.
+- Sowaiba01/Deepfake (InsightFace face-swaps): primary 52.4%, ROC-AUC 0.536; secondary 49.8%, ROC-AUC 0.494.
+- Both models generalise poorly outside their training data, so a score is weak evidence, never proof.
 
-Not done yet (planned):
-- Video analysis and score aggregation.
-- Benchmark evaluation and real metrics.
-- Threshold tuning and calibration check.
-- Deployment and demo material.
+Not done yet:
+- Public deployment (preparation notes in docs/deployment.md).
+- Demo video and presentation.
 
 ### 7. Four-week plan
 

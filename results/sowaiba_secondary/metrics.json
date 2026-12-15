@@ -1,0 +1,54 @@
+{
+  "generated_utc": "2026-12-15 03:44:58 UTC",
+  "dataset": {
+    "name": "Sowaiba01/Deepfake (~1000 pairs, seed 42)",
+    "source": "https://huggingface.co/datasets/Sowaiba01/Deepfake @ d8b189507fc026b3e0c794a06c318cb13d0c8743",
+    "license": "MIT (dataset page)",
+    "notes": "All fakes made by ONE method (InsightFace inswapper_128), each paired with its original face. The page does not name the source of the real photos; their ids (00000-69999, 256x256 aligned) look like FFHQ, which the primary model may have seen in training (its training data is not named on its model card), so overlap cannot be excluded for the primary model. Results do not generalise to other generators.",
+    "images_in_manifest": 2000
+  },
+  "model": {
+    "label": "secondary",
+    "model_id": "dima806/deepfake_vs_real_image_detection",
+    "revision": "29e4cf9efc543845610045f6ba7e88e5cf9d9301",
+    "device": "mps",
+    "face_detector": "mediapipe-blazeface"
+  },
+  "threshold_mode": "fixed 0.5 (no tuning)",
+  "test_metrics": {
+    "n": 1402,
+    "n_real": 701,
+    "n_fake": 701,
+    "threshold": 0.5,
+    "accuracy": 0.4978601997146933,
+    "precision": 0.4987363100252738,
+    "recall": 0.8445078459343794,
+    "f1": 0.6271186440677966,
+    "specificity": 0.15121255349500715,
+    "false_positive_rate": 0.8487874465049928,
+    "roc_auc": 0.4937281364913787,
+    "confusion_matrix": {
+      "tn": 106,
+      "fp": 595,
+      "fn": 109,
+      "tp": 592
+    }
+  },
+  "provisional_bands": {
+    "low": 0.35,
+    "high": 0.65,
+    "share_inconclusive": 0.03138373751783167,
+    "accuracy_on_decided": 0.49852724594992637,
+    "n_decided": 1358
+  },
+  "n_val_used_for_threshold": 0,
+  "test_images_total": 1402,
+  "test_images_skipped": 0,
+  "skipped_reasons": {},
+  "groups_in_test": 666,
+  "caveats": [
+    "Scores are uncalibrated softmax outputs; calibration was not evaluated.",
+    "Results apply to this dataset only; other generators, compression and faces may behave differently.",
+    "Images where no face was found are excluded, which can flatter the metrics."
+  ]
+}

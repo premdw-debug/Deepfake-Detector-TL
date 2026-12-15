@@ -34,3 +34,19 @@ dataset/
 # OS
 .DS_Store
 Thumbs.db
+
+.pytest_cache/
+*.safetensors
+*.bin
+.cache/
+hf_cache/
+sample_data/*
+!sample_data/.gitkeep
+datasets/
+*.mp4
+*.avi
+*.mov
+tmp/
+# Detector assets are fetched by scripts/download_assets.py (the small Haar XML is kept in git)
+assets/models/*.tflite
+assets/models/*.onnx

@@ -1,0 +1,54 @@
+{
+  "generated_utc": "2026-12-15 03:33:33 UTC",
+  "dataset": {
+    "name": "hardfakevsrealfaces (Kaggle)",
+    "source": "https://www.kaggle.com/datasets/hamzaboulahia/hardfakevsrealfaces",
+    "license": "CC0: Public Domain (Kaggle page)",
+    "notes": "Real: Unsplash faces cropped with OpenCV. Fake: StyleGAN2 portraits (thispersondoesnotexist.com). One generator family only; no person or duplicate information, so each image is its own group.",
+    "images_in_manifest": 1289
+  },
+  "model": {
+    "label": "primary",
+    "model_id": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+    "revision": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+    "device": "mps",
+    "face_detector": "none (pre-cropped)"
+  },
+  "threshold_mode": "fixed 0.5 (no tuning)",
+  "test_metrics": {
+    "n": 1289,
+    "n_real": 589,
+    "n_fake": 700,
+    "threshold": 0.5,
+    "accuracy": 0.7292474786656322,
+    "precision": 0.8256029684601113,
+    "recall": 0.6357142857142857,
+    "f1": 0.718321226795803,
+    "specificity": 0.8404074702886248,
+    "false_positive_rate": 0.15959252971137522,
+    "roc_auc": 0.8383870967741935,
+    "confusion_matrix": {
+      "tn": 495,
+      "fp": 94,
+      "fn": 255,
+      "tp": 445
+    }
+  },
+  "provisional_bands": {
+    "low": 0.35,
+    "high": 0.65,
+    "share_inconclusive": 0.2885958107059736,
+    "accuracy_on_decided": 0.8004362050163577,
+    "n_decided": 917
+  },
+  "n_val_used_for_threshold": 0,
+  "test_images_total": 1289,
+  "test_images_skipped": 0,
+  "skipped_reasons": {},
+  "groups_in_test": 1289,
+  "caveats": [
+    "Scores are uncalibrated softmax outputs; calibration was not evaluated.",
+    "Results apply to this dataset only; other generators, compression and faces may behave differently.",
+    "Images where no face was found are excluded, which can flatter the metrics."
+  ]
+}
