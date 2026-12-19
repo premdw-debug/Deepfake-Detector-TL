@@ -183,6 +183,9 @@ def build_face_detector(backend: str = "auto") -> FaceDetector:
             if backend == "mediapipe":
                 raise
             log.warning("MediaPipe unavailable (%s); using OpenCV Haar fallback", exc)
+            fallback = OpenCVHaarDetector()
+            fallback.fallback_reason = f"{type(exc).__name__}: {exc}"      # shown in the UI so a host problem is visible
+            return fallback
     return OpenCVHaarDetector()
 
 

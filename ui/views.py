@@ -55,6 +55,16 @@ def _load_models(choice: str) -> dict:
     return {label: loader() for label, loader in wanted.items()}
 
 
+def _detector_note() -> None:
+    """If the app had to fall back to the OpenCV detector, say why (the benchmark used MediaPipe BlazeFace)."""
+    from utils import assets
+    reason = getattr(_detector(), "fallback_reason", None)
+    if reason:
+        extra = f" Download error: {assets.LAST_ERROR}." if assets.LAST_ERROR else ""
+        st.caption(f"Face detector note: the OpenCV fallback is in use (MediaPipe unavailable: {reason}).{extra} "
+                   "Crops and scores can differ from the benchmark runs.")
+
+
 def _low_memory_note() -> None:
     if low_memory():
         st.info("This hosted demo runs one model at a time to fit the free server's memory, so \"Compare both\" is off. "
@@ -124,6 +134,7 @@ def render_image(_pages: dict) -> None:
     stored = st.session_state.get("img_result")
     if stored and stored[0] == key and original is not None:
         render_image_result(stored[1], original)
+        _detector_note()
     elif stored:
         st.caption("Settings or file changed - press Analyze again.")
     disclaimer()
@@ -175,6 +186,7 @@ def render_video(_pages: dict) -> None:
     stored = st.session_state.get("vid_result")
     if stored and stored[0] == key:
         render_video_result(stored[1])
+        _detector_note()
     elif stored:
         st.caption("Settings or file changed - press Analyze video again.")
     disclaimer()

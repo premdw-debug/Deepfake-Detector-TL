@@ -111,3 +111,16 @@ def test_low_memory_mode_evicts_previous_model_only_when_switching(monkeypatch):
     monkeypatch.setenv("DEEPGUARD_LOW_MEMORY", "0")
     views._load_models("Primary")
     assert calls == ["evict"]                            # normal mode never evicts
+
+
+def test_fallback_note_shows_reason(monkeypatch):
+    script = '''
+import config.settings
+from types import SimpleNamespace
+from ui import views
+views._detector = lambda: SimpleNamespace(fallback_reason="FileNotFoundError: model missing")
+views._detector_note()
+'''
+    at = AppTest.from_string(script, default_timeout=60).run()
+    assert not at.exception, at.exception
+    assert any("FileNotFoundError: model missing" in c.value for c in at.caption)

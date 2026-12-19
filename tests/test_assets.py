@@ -44,3 +44,26 @@ def test_failure_returns_false_and_never_raises(empty_models_dir, monkeypatch):
 def test_tiny_download_is_rejected(empty_models_dir, monkeypatch):
     monkeypatch.setattr(assets.urllib.request, "urlopen", lambda *a, **k: FakeResponse(b"<html>error</html>"))
     assert assets.ensure_blazeface() is False and not empty_models_dir.exists()
+
+
+def test_failure_reason_is_recorded(empty_models_dir, monkeypatch):
+    def boom(*a, **k):
+        raise OSError("network blocked")
+    monkeypatch.setattr(assets.urllib.request, "urlopen", boom)
+    assets.ensure_blazeface()
+    assert "network blocked" in assets.LAST_ERROR
+    monkeypatch.setattr(assets.urllib.request, "urlopen", lambda *a, **k: FakeResponse(b"y" * 200_000))
+    assert assets.ensure_blazeface() is True and assets.LAST_ERROR is None
+
+
+def test_fallback_detector_carries_the_reason(monkeypatch):
+    import preprocessing.face_detector as fd
+
+    class Broken:
+        def __init__(self, *a, **k):
+            raise RuntimeError("libGL missing")
+    monkeypatch.setattr(fd, "MediaPipeFaceDetector", Broken)
+    det = fd.build_face_detector("auto")
+    assert det.name.startswith("opencv") and "libGL missing" in det.fallback_reason
+    with pytest.raises(RuntimeError):
+        fd.build_face_detector("mediapipe")
